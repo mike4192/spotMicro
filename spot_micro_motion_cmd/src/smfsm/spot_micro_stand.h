@@ -15,10 +15,15 @@ class SpotMicroStandState : public SpotMicroState {
                                    SpotMicroMotionCmd* smmc,
                                    smk::BodyState* body_state_cmd);
 
-  virtual void init(SpotMicroMotionCmd* smmc, 
-                    const smk::BodyState& body_state,
+  virtual void init(const smk::BodyState& body_state,
                     const SpotMicroNodeConfig& smnc,
-                    const Command& cmd);
+                    const Command& cmd,
+                    SpotMicroMotionCmd* smmc); 
+
+  // Returns current state name as a string
+  virtual std::string getCurrentStateName() {
+    return "Stand";
+  }
 
  private:
   smk::BodyState cmd_state_;
